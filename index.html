@@ -1,147 +1,92 @@
-  <!doctype html>
-  <html lang="en">
-  <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Source Peripherals - computer peripherals, IT products, business technology solutions and dependable support. Established 1998.">
-  <title>Source Peripherals | A Single Step Solution</title>
-  <style>
-    @font-face {
-      font-family: "SPFont";
-      src: url("fonts/SPFont.otf") format("opentype");
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Source Peripherals - computer peripherals, IT products, business technology solutions and dependable support. Established 1998.">
+<title>Source Peripherals | A Single Step Solution</title>
+<style>
+  html {
+    scroll-behavior: smooth;
+  }
+  @font-face {
+    font-family: "SPFont";
+    src: url("fonts/SPFont.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
 
-    :root {
-        --ground: #FAF7F2;        /* Warm cream page background */
-        --panel: #FFFFFF;         /* Crisp card & header surface */
-        --ink: #221C16;           /* Warm charcoal-brown primary text */
-        --ink-soft: #594F45;      /* Muted warm umber secondary text */
-        --ink-faint: #8C8073;     /* Subtle metadata & label text */
-        --navy: #261B12;          /* Deep espresso-brown (replaces navy for Hero & Contact) */
-        --navy-deep: #19110B;     /* Darker espresso (Utility bar & Footer) */
-        --brass: #FF8C1A;         /* Exact logo orange for accents, numbers & primary CTAs */
-        --brass-soft: #FFB266;    /* Lighter warm apricot for hover states & dark-bg labels */
-        --line: #E8DFD3;          /* Warm sand border */
-        --chip-bg: #FFF1E2;       /* Soft tangerine tint */
-        --hero-ink: #FFF9F2;      /* Warm off-white text on dark sections */
-    }
+  :root {
+    --ground: #FAF7F2;        /* Warm cream page background */
+    --panel: #FFFFFF;         /* Crisp card & header surface */
+    --ink: #221C16;           /* Warm charcoal-brown primary text */
+    --ink-soft: #594F45;      /* Muted warm umber secondary text */
+    --ink-faint: #8C8073;     /* Subtle metadata & label text */
+    --navy: #261B12;          /* Deep espresso-brown (Hero & Contact) */
+    --navy-deep: #19110B;     /* Darker espresso (Utility bar & Footer) */
+    --brass: #FF8C1A;         /* Brand orange for accents, numbers & primary CTAs */
+    --brass-soft: #FFB266;    /* Lighter warm apricot for hover states & dark-bg labels */
+    --line: #E8DFD3;          /* Warm sand border */
+    --chip-bg: #FFF1E2;       /* Soft tangerine tint */
+    --hero-ink: #FFF9F2;      /* Warm off-white text on dark sections */
+  }
 
-    /* Theme toggle button*/
-    .theme-btn {
-      background: transparent;
-      border: none;
-      color: var(--ink-soft);
-      padding: 6px 8px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .theme-btn:hover, .theme-btn:focus-visible {
-      color: var(--brass);
-    }
-    .theme-btn:focus-visible {
-      outline: 2px solid var(--brass);
-      outline-offset: 2px;
-    }
+  .brand-logo-box {
+    height: 36px;
+    max-width: 120px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+  }
 
-    :root[data-theme="dark"] {
-        --ground: #161310;
-        --panel: #211C18;
-        --ink: #F5F1EB;
-        --ink-soft: #BFB6AC;
-        --ink-faint: #8C8277;
-        --navy: #241A12;
-        --navy-deep: #120D09;
-        --brass: #FF8C1A;
-        --brass-soft: #FFB870;
-        --line: #362E27;
-        --chip-bg: #302216;
-        --hero-ink: #FFF6EB;
-    }
+  .brand-logo-box img {
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
 
-    :root[data-theme="light"] {
-        --ground: #FAF7F2;
-        --panel: #FFFFFF;
-        --ink: #221C16;
-        --ink-soft: #594F45;
-        --ink-faint: #8C8073;
-        --navy: #261B12;
-        --navy-deep: #19110B;
-        --brass: #FF8C1A;
-        --brass-soft: #FFB266;
-        --line: #E8DFD3;
-        --chip-bg: #FFF1E2;
-        --hero-ink: #FFF9F2;
-    }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px; line-height: 1.6;
+  }
+  .serif { font-family: "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { text-wrap: balance; margin: 0; }
+  a { color: inherit; }
 
-    :root[data-theme="dark"] .brand-logo-box {
-      background: #FFFFFF;
-      padding: 6px 10px;
-      border-radius: 4px;
-      width: fit-content;
-    }
+  /* Utility bar */
+  .utility {
+    background: var(--navy-deep); color: var(--hero-ink); font-size: 12.5px;
+    letter-spacing: .04em;
+  }
+  .utility .wrap {
+    display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 7px 24px;
+    justify-content: space-between; align-items: center;
+  }
+  .utility .ids { display: flex; flex-wrap: wrap; gap: 6px 22px; font-variant-numeric: tabular-nums; }
+  .utility b { color: var(--brass-soft); font-weight: 600; }
 
-    .brand-logo-box {
-      height: 36px;
-      max-width: 120px;
-      display: flex;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .brand-logo-box img {
-      max-height: 100%;
-      max-width: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; background: var(--ground); color: var(--ink);
-      font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
-      font-size: 16px; line-height: 1.6;
-    }
-    .serif { font-family: "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; }
-    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
-    h1, h2, h3 { text-wrap: balance; margin: 0; }
-    a { color: inherit; }
-
-    /* Utility bar */
-    .utility {
-      background: var(--navy-deep); color: var(--hero-ink); font-size: 12.5px;
-      letter-spacing: .04em;
-    }
-    .utility .wrap {
-      display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 7px 24px;
-      justify-content: space-between; align-items: center;
-    }
-    .utility .ids { display: flex; flex-wrap: wrap; gap: 6px 22px; font-variant-numeric: tabular-nums; }
-    .utility b { color: var(--brass-soft); font-weight: 600; }
-
-    /* Nav */
-    header.site {
-      background: var(--panel); border-bottom: 1px solid var(--line);
-      position: sticky; top: 0; z-index: 10;
-    }
-    header.site .wrap {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-top: 14px; padding-bottom: 14px; gap: 16px;
-    }
-    .wordmark {
+  /* Nav */
+  header.site {
+    background: var(--panel); border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 10;
+  }
+  header.site .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px; padding-bottom: 14px; gap: 16px;
+  }
+  .wordmark {
     display: inline-flex;
-    align-items: baseline;
+    align-items: flex-start;
     gap: 10px;
     text-decoration: none;
+    flex-shrink: 0;
   }
   .wordmark-brand {
     display: inline-flex;
@@ -150,408 +95,402 @@
   }
   .wordmark .name {
     font-family: "SPFont", "Palatino Linotype", Georgia, serif;
-    font-size: 40px;
+    font-size: clamp(35px, 5.2vw, 40px);
     font-weight: normal;
     letter-spacing: .01em;
-    line-height: 1;
-    color: #FF8C1A;
+    line-height: 1.1;
+    color: var(--brass);
+    white-space: nowrap;
   }
   .wordmark .tagline {
-    font-size: 10px;
+    font-family: "Palatino Linotype", Georgia, serif;
+    font-size: clamp(8px, 2.7vw, 10px);
     color: var(--ink-soft);
-    letter-spacing: .06em;
+    letter-spacing: .05em;
     font-weight: 600;
-    margin-top: 3px;
+    margin-top: 2px;
+    white-space: nowrap;
   }
   .wordmark .llc {
+    font-family: "Palatino Linotype", Georgia, serif;
     font-size: 12px;
     color: var(--ink-faint);
     letter-spacing: .06em;
+    white-space: nowrap;
+    margin-top: 22px;
   }
-    nav.main { display: flex; gap: 22px; font-size: 14px; font-weight: 600; }
-    nav.main a { text-decoration: none; color: var(--ink-soft); }
-    nav.main a:hover, nav.main a:focus-visible { color: var(--brass); }
-    nav.main a:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
-    @media (max-width: 720px) { nav.main { display: none; } }
-
-    /* Hero */
-    .hero { background: var(--navy); color: var(--hero-ink); }
-    .hero .wrap { padding-top: 72px; padding-bottom: 72px; }
-    .hero .eyebrow {
-      font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
-      color: var(--brass-soft); font-weight: 600; margin-bottom: 18px;
+  nav.main { display: flex; gap: 22px; font-size: 14px; font-weight: 600; }
+  nav.main a { text-decoration: none; color: var(--ink-soft); }
+  nav.main a:hover, nav.main a:focus-visible { color: var(--brass); }
+  nav.main a:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+  @media (max-width: 720px) {
+    header.site .wrap {
+      justify-content: center;
     }
-    .hero h1 { font-size: clamp(30px, 4.5vw, 44px); line-height: 1.15; font-weight: 500; max-width: 21ch; }
-    .hero p.lede { max-width: 58ch; margin: 20px 0 30px; color: color-mix(in srgb, var(--hero-ink) 82%, transparent); font-size: 17px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-block; padding: 12px 22px; font-size: 14.5px; font-weight: 600;
-      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+    nav.main { display: none; }
+    .wordmark .llc { display: none; }
+  }
+
+  section[id],
+  .contact[id],
+  #top {
+    scroll-margin-top: 90px;
+  }
+  @media (max-width: 720px) {
+    section[id],
+    .contact[id],
+    #top {
+      scroll-margin-top: 76px;
     }
-    .btn.primary { background: var(--brass); color: #14100a; }
-    .btn.primary:hover { background: var(--brass-soft); }
-    .btn.ghost { border-color: color-mix(in srgb, var(--hero-ink) 45%, transparent); color: var(--hero-ink); }
-    .btn.ghost:hover { border-color: var(--hero-ink); }
-    .btn:focus-visible { outline: 2px solid var(--brass-soft); outline-offset: 3px; }
+  }
 
-    /* Fact strip */
-    .facts { background: var(--panel); border-bottom: 1px solid var(--line); }
-    .facts .wrap {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 0 32px; padding-top: 22px; padding-bottom: 22px;
-    }
-    .fact { padding: 6px 0; }
-    .fact .k { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); font-weight: 600; }
-    .fact .v { font-size: 15.5px; font-weight: 600; margin-top: 2px; }
+  /* Hero */
+  .hero { background: var(--navy); color: var(--hero-ink); }
+  .hero .wrap { padding-top: 72px; padding-bottom: 72px; }
+  .hero .eyebrow {
+    font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--brass-soft); font-weight: 600; margin-bottom: 18px;
+  }
+  .hero h1 { font-size: clamp(30px, 4.5vw, 44px); line-height: 1.15; font-weight: 500; max-width: 21ch; }
+  .hero p.lede { max-width: 58ch; margin: 20px 0 30px; color: color-mix(in srgb, var(--hero-ink) 82%, transparent); font-size: 17px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 12px 22px; font-size: 14.5px; font-weight: 600;
+    text-decoration: none; border: 1px solid transparent; cursor: pointer;
+  }
+  .btn.primary { background: var(--brass); color: #14100a; }
+  .btn.primary:hover { background: var(--brass-soft); }
+  .btn.ghost { border-color: color-mix(in srgb, var(--hero-ink) 45%, transparent); color: var(--hero-ink); }
+  .btn.ghost:hover { border-color: var(--hero-ink); }
+  .btn:focus-visible { outline: 2px solid var(--brass-soft); outline-offset: 3px; }
 
-    /* Sections */
-    section { padding: 58px 0; }
-    section.alt { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .sec-eyebrow {
-      font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
-      color: var(--brass); font-weight: 700; margin-bottom: 10px;
-    }
-    section h2 { font-size: 28px; font-weight: 500; margin-bottom: 14px; }
-    .sec-intro { max-width: 62ch; color: var(--ink-soft); margin: 0 0 34px; }
+  /* Fact strip */
+  .facts { background: var(--panel); border-bottom: 1px solid var(--line); }
+  .facts .wrap {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0 32px; padding-top: 22px; padding-bottom: 22px;
+  }
+  .fact { padding: 6px 0; }
+  .fact .k { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); font-weight: 600; }
+  .fact .v { font-size: 15.5px; font-weight: 600; margin-top: 2px; }
 
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
-    .card { background: var(--panel); border: 1px solid var(--line); padding: 24px 22px; }
-    section.alt .card { background: var(--ground); }
-    .card h3 { font-size: 17px; margin-bottom: 8px; font-weight: 600; }
-    .card p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
-    .card .num {
-      font-family: "Palatino Linotype", Palatino, Georgia, serif;
-      color: var(--brass); font-size: 15px; letter-spacing: .05em; margin-bottom: 12px;
-      font-variant-numeric: tabular-nums;
-    }
+  /* Sections */
+  section { padding: 58px 0; }
+  section.alt { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .sec-eyebrow {
+    font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--brass); font-weight: 700; margin-bottom: 10px;
+  }
+  section h2 { font-size: 28px; font-weight: 500; margin-bottom: 14px; }
+  .sec-intro { max-width: 62ch; color: var(--ink-soft); margin: 0 0 34px; }
 
-    /* Process list */
-    .steps { counter-reset: step; display: grid; gap: 0; max-width: 720px; }
-    .step { display: grid; grid-template-columns: 52px 1fr; gap: 18px; padding: 20px 0; border-top: 1px solid var(--line); }
-    .step:last-child { border-bottom: 1px solid var(--line); }
-    .step .n {
-      font-family: "Palatino Linotype", Palatino, Georgia, serif;
-      font-size: 26px; color: var(--brass); font-variant-numeric: tabular-nums; line-height: 1.2;
-    }
-    .step h3 { font-size: 16.5px; font-weight: 600; margin-bottom: 4px; }
-    .step p { margin: 0; font-size: 14.5px; color: var(--ink-soft); max-width: 60ch; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); padding: 24px 22px; }
+  section.alt .card { background: var(--ground); }
+  .card h3 { font-size: 17px; margin-bottom: 8px; font-weight: 600; }
+  .card p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+  .card .num {
+    font-family: "Palatino Linotype", Palatino, Georgia, serif;
+    color: var(--brass); font-size: 15px; letter-spacing: .05em; margin-bottom: 12px;
+    font-variant-numeric: tabular-nums;
+  }
 
-    /* Tables */
-    .tbl-scroll { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); }
-    section.alt .tbl-scroll { background: var(--ground); }
-    table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14.5px; }
-    th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); }
-    th { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); font-weight: 600; }
-    tr:last-child td { border-bottom: none; }
-    td.code { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  /* Process list */
+  .steps { counter-reset: step; display: grid; gap: 0; max-width: 720px; }
+  .step { display: grid; grid-template-columns: 52px 1fr; gap: 18px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .step:last-child { border-bottom: 1px solid var(--line); }
+  .step .n {
+    font-family: "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 26px; color: var(--brass); font-variant-numeric: tabular-nums; line-height: 1.2;
+  }
+  .step h3 { font-size: 16.5px; font-weight: 600; margin-bottom: 4px; }
+  .step p { margin: 0; font-size: 14.5px; color: var(--ink-soft); max-width: 60ch; }
 
-    /* Past performance */
-    .pp { display: grid; gap: 16px; }
-    .pp-item { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--brass); padding: 18px 22px; }
-    .pp-item .agency { font-weight: 700; font-size: 15px; }
-    .pp-item .meta { font-size: 13px; color: var(--ink-faint); margin: 2px 0 8px; font-variant-numeric: tabular-nums; }
-    .pp-item p { margin: 0; font-size: 14.5px; color: var(--ink-soft); max-width: 70ch; }
-    .illustrative { font-size: 12.5px; color: var(--ink-faint); margin-top: 14px; font-style: italic; }
+  /* Tables */
+  .tbl-scroll { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); }
+  section.alt .tbl-scroll { background: var(--ground); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14.5px; }
+  th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  td.code { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
 
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-    .chip {
-      background: var(--chip-bg); border: 1px solid var(--line); padding: 5px 13px;
-      font-size: 12.5px; font-weight: 600; letter-spacing: .03em;
-    }
+  /* Past performance */
+  .pp { display: grid; gap: 16px; }
+  .pp-item { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--brass); padding: 18px 22px; }
+  .pp-item .agency { font-weight: 700; font-size: 15px; }
+  .pp-item .meta { font-size: 13px; color: var(--ink-faint); margin: 2px 0 8px; font-variant-numeric: tabular-nums; }
+  .pp-item p { margin: 0; font-size: 14.5px; color: var(--ink-soft); max-width: 70ch; }
+  .illustrative { font-size: 12.5px; color: var(--ink-faint); margin-top: 14px; font-style: italic; }
 
-    /* Contact / footer */
-    .contact { background: var(--navy); color: var(--hero-ink); }
-    .contact .wrap { padding-top: 56px; padding-bottom: 56px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; }
-    @media (max-width: 720px) { .contact .wrap { grid-template-columns: 1fr; } }
-    .contact h2 { font-size: 26px; font-weight: 500; }
-    .contact p { color: color-mix(in srgb, var(--hero-ink) 80%, transparent); max-width: 48ch; }
-    .contact .block { font-size: 15px; line-height: 1.9; }
-    .contact .block b { color: var(--brass-soft); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; display: block; margin-top: 14px; }
-    .contact .block b:first-child { margin-top: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip {
+    background: var(--chip-bg); border: 1px solid var(--line); padding: 5px 13px;
+    font-size: 12.5px; font-weight: 600; letter-spacing: .03em;
+  }
 
-    footer { background: var(--navy-deep); color: color-mix(in srgb, var(--hero-ink) 60%, transparent); font-size: 12.5px; }
-    footer .wrap { padding-top: 20px; padding-bottom: 26px; display: grid; gap: 6px; }
-    footer .demo-note { color: var(--brass-soft); font-weight: 600; }
-  </style>
-  </head>
-  <body>
+  /* Contact / footer */
+  .contact { background: var(--navy); color: var(--hero-ink); }
+  .contact .wrap { padding-top: 56px; padding-bottom: 56px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; }
+  @media (max-width: 720px) { .contact .wrap { grid-template-columns: 1fr; } }
+  .contact h2 { font-size: 26px; font-weight: 500; }
+  .contact p { color: color-mix(in srgb, var(--hero-ink) 80%, transparent); max-width: 48ch; }
+  .contact .block a {
+    text-decoration: none;
+  }
+  .contact .block a:hover,
+  .contact .block a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .contact .block { font-size: 15px; line-height: 1.9; }
+  .contact .block b { color: var(--brass-soft); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; display: block; margin-top: 14px; }
+  .contact .block b:first-child { margin-top: 0; }
 
-  <div class="utility">
-    <div class="wrap">
-      <div class="ids">
-        <span><b>Established:</b> 1998</span>
-        <span><b>Focus:</b> IT Products &amp; Solutions</span>
-        <span><b>Support:</b> Sales · Service · AMC</span>
-      </div>
-      <div>Computer Peripherals &amp; Business Technology Solutions</div>
-    </div>
-  </div>
+  footer { background: var(--navy-deep); color: color-mix(in srgb, var(--hero-ink) 60%, transparent); font-size: 12.5px; }
+  footer .wrap { padding-top: 20px; padding-bottom: 26px; display: grid; gap: 6px; }
+  footer .demo-note { color: var(--brass-soft); font-weight: 600; }
+</style>
+</head>
+<body>
 
-  <header class="site">
-    <div class="wrap">
-      <a class="wordmark" href="#top">
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="#top">
       <div class="wordmark-brand">
         <span class="name">Source Peripherals</span>
         <span class="tagline">A Single Step Solution</span>
       </div>
       <span class="llc">EST. 1998</span>
     </a>
-      <div style="display: flex; align-items: center; gap: 20px;">
-        <nav class="main" aria-label="Primary">
-          <a href="#products">Products</a>
-          <a href="#brands">Brands</a>
-          <a href="#services">Services</a>
-          <a href="#about">About Us</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">
-          Dark Mode
-        </button>
-      </div>
-    </div>
-  </header>
+    <nav class="main" aria-label="Primary">
+      <a href="#products">Products</a>
+      <a href="#brands">Brands</a>
+      <a href="#services">Services</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-  <div class="hero" id="top">
-    <div class="wrap">
-      <div class="eyebrow">IT Products · Technology Solutions · Trusted Support</div>
-      <h1 class="serif">The right technology. The right support. All from one source.</h1>
-      <p class="lede">Source Peripherals has been helping businesses stay connected and productive since 1998. From computer peripherals, printers and surveillance solutions to IT services and business software, we bring products and practical technology support together.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="#contact">Talk to Our Team</a>
-        <a class="btn ghost" href="#products">Explore Our Solutions</a>
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">IT Products · Technology Solutions · Trusted Support</div>
+    <h1 class="serif">The right technology. The right support. All from one source.</h1>
+    <p class="lede">Source Peripherals has been helping businesses stay connected and productive since 1998. From computer peripherals, printers and surveillance solutions to IT services and business software, we bring products and practical technology support together.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#contact">Talk to Our Team</a>
+      <a class="btn ghost" href="#products">Explore Our Solutions</a>
+    </div>
+  </div>
+</div>
+
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><div class="k">Our experience</div><div class="v">Established in 1998</div></div>
+    <div class="fact"><div class="k">Product portfolio</div><div class="v">Computer &amp; IT peripherals</div></div>
+    <!-- <div class="fact"><div class="k">Technology partners</div><div class="v">HP · Epson · CP Plus</div></div> -->
+    <div class="fact"><div class="k">Customer support</div><div class="v">Installation · Service · AMC · SwilERP</div></div>
+  </div>
+</div>
+
+<section id="products">
+  <div class="wrap">
+    <div class="sec-eyebrow">Products &amp; Solutions</div>
+    <h2 class="serif">Technology for everyday business</h2>
+    <p class="sec-intro">We help businesses find the right products for their workplace with dependable brands, practical advice and support beyond the sale.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>Computers &amp; Peripherals</h3>
+        <p>Desktops, laptops, monitors, keyboards, mice, storage devices, networking products and essential workplace accessories.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Printing &amp; Imaging</h3>
+        <p>Printers, scanners, multifunction devices, consumables and printing solutions for offices and businesses.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Security &amp; Surveillance</h3>
+        <p>CCTV cameras, recording systems and related security products to help businesses monitor and protect their premises.</p>
+      </div>
+      <div class="card">
+        <div class="num">04</div>
+        <h3>IT Infrastructure</h3>
+        <p>Networking equipment, connectivity products and supporting hardware to keep your business technology running.</p>
       </div>
     </div>
   </div>
+</section>
 
-  <div class="facts">
-    <div class="wrap">
-      <div class="fact"><div class="k">Our experience</div><div class="v">Established in 1998</div></div>
-      <div class="fact"><div class="k">Product portfolio</div><div class="v">Computer &amp; IT peripherals</div></div>
-      <div class="fact"><div class="k">Technology partners</div><div class="v">HP · Epson · CP Plus</div></div>
-      <div class="fact"><div class="k">Customer support</div><div class="v">Installation · Service · AMC · SwilERP</div></div>
-    </div>
-  </div>
-
-  <section id="products">
-    <div class="wrap">
-      <div class="sec-eyebrow">Products &amp; Solutions</div>
-      <h2 class="serif">Technology for everyday business</h2>
-      <p class="sec-intro">We help businesses find the right products for their workplace - with dependable brands, practical advice and support beyond the sale.</p>
-      <div class="cards">
-        <div class="card">
-          <div class="num">01</div>
-          <h3>Computers &amp; Peripherals</h3>
-          <p>Desktops, laptops, monitors, keyboards, mice, storage devices, networking products and essential workplace accessories.</p>
+<section class="alt" id="brands">
+  <div class="wrap">
+    <div class="sec-eyebrow">Brands &amp; Partnerships</div>
+    <h2 class="serif">Brands you know. Products you can rely on.</h2>
+    <p class="sec-intro">We work with established technology brands to bring trusted products and solutions to our customers.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="num">01</div>
+        <div class="brand-logo-box">
+          <img src="logos/hp.png" alt="HP logo">
         </div>
-        <div class="card">
-          <div class="num">02</div>
-          <h3>Printing &amp; Imaging</h3>
-          <p>Printers, scanners, multifunction devices, consumables and printing solutions for offices and businesses.</p>
-        </div>
-        <div class="card">
-          <div class="num">03</div>
-          <h3>Security &amp; Surveillance</h3>
-          <p>CCTV cameras, recording systems and related security products to help businesses monitor and protect their premises.</p>
-        </div>
-        <div class="card">
-          <div class="num">04</div>
-          <h3>IT Infrastructure</h3>
-          <p>Networking equipment, connectivity products and supporting hardware to keep your business technology running.</p>
-        </div>
+        <p>Computing devices, printers and workplace technology for home, office and business environments.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="alt" id="brands">
-    <div class="wrap">
-      <div class="sec-eyebrow">Brands &amp; Partnerships</div>
-      <h2 class="serif">Brands you know. Products you can rely on.</h2>
-      <p class="sec-intro">We work with established technology brands to bring trusted products and solutions to our customers.</p>
-      <div class="cards">
-        <div class="card">
-          <div class="num">01</div>
-          <div class="brand-logo-box">
-            <img src="logos/hp.png" alt="HP logo">
-          </div>
-          <!-- <h3>HP</h3> -->
-          <p>Computing devices, printers and workplace technology for home, office and business environments.</p>
+      <div class="card">
+        <div class="num">02</div>
+        <div class="brand-logo-box">
+          <img src="logos/epson.png" alt="Epson logo">
         </div>
-        <div class="card">
-          <div class="num">02</div>
-          <div class="brand-logo-box">
-            <img src="logos/epson.png" alt="Epson logo">
-          </div>
-          <!-- <h3>Epson</h3> -->
-          <p>Printing, scanning and imaging products designed for productive everyday business use.</p>
-        </div>
-        <div class="card">
-          <div class="num">03</div>
-          <div class="brand-logo-box">
-            <img src="logos/cp-plus.png" alt="CP Plus logo">
-          </div>
-          <!-- <h3>CP Plus</h3> -->
-          <p>CCTV and electronic surveillance products for business and premises security.</p>
-        </div>
-        <div class="card">
-          <div class="num">04</div>
-          <div class="brand-logo-box">
-            <img src="logos/tally.png" alt="Tally logo">
-          </div>
-          <!-- <h3>Tally</h3> -->
-          <p>Business accounting, inventory and GST compliance software for smooth financial management.</p>
-        </div>
-        <div class="card">
-          <div class="num">05</div>
-          <div class="brand-logo-box">
-            <img src="logos/swilerp.png" alt="SwilERP logo">
-          </div>
-          <!-- <h3>SwilERP</h3> -->
-          <p>Enterprise software solutions tailored for billing, stock and distribution-widely used in the pharmaceutical trade.</p>
-        </div>
-        <div class="card">
-          <div class="num">06</div>
-          <div class="brand-logo-box">
-            <img src="logos/asus.png" alt="Asus logo">
-          </div>
-          <!-- <h3>Asus</h3> -->
-          <p>Laptops, desktops, motherboards and hardware solutions for everyday work and performance needs.</p>
-        </div>
-        <div class="card">
-          <div class="num">07</div>
-          <div class="brand-logo-box">
-            <img src="logos/quick-heal.png" alt="Quick Heal logo">
-          </div>
-          <!-- <h3>Quick Heal</h3> -->
-          <p>Antivirus and endpoint security software to protect business systems and data from threats.</p>
-        </div>
+        <p>Printing, scanning and imaging products designed for productive everyday business use.</p>
       </div>
-    </div>
-  </section>
-
-  <section id="services">
-    <div class="wrap">
-      <div class="sec-eyebrow">Services &amp; Support</div>
-      <h2 class="serif">Support that continues after delivery</h2>
-      <p class="sec-intro">The right product is only part of the solution. Our group companies also provide technology services to help businesses implement, operate and maintain their systems.</p>
-      <div class="cards">
-        <div class="card">
-          <div class="num">01</div>
-          <h3>Installation &amp; Implementation</h3>
-          <p>Professional installation and software implementation to help your technology fit smoothly into day-to-day operations.</p>
+      <div class="card">
+        <div class="num">03</div>
+        <div class="brand-logo-box">
+          <img src="logos/cp-plus.png" alt="CP Plus logo">
         </div>
-        <div class="card">
-          <div class="num">02</div>
-          <h3>Technical Support</h3>
-          <p>Practical assistance for setup, troubleshooting and ongoing technology requirements.</p>
-        </div>
-        <div class="card">
-          <div class="num">03</div>
-          <h3>Annual Maintenance Contracts</h3>
-          <p>Ongoing maintenance and support arrangements to help keep business systems dependable and productive.</p>
-        </div>
-        <div class="card">
-          <div class="num">04</div>
-          <h3>Business Software Solutions</h3>
-          <p>Through our group companies, we support software solutions including SwilERP, serving businesses in the pharmaceutical trade.</p>
-        </div>
+        <p>CCTV and electronic surveillance products for business and premises security.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="alt" id="about">
-    <div class="wrap">
-      <div class="sec-eyebrow">About Source Peripherals</div>
-      <h2 class="serif">A trusted technology partner since 1998</h2>
-      <p class="sec-intro">Source Peripherals brings together a long-standing presence in IT products with the practical support businesses need to make technology work for them.</p>
-      <div class="pp">
-        <div class="pp-item">
-          <div class="agency">Experience built over time</div>
-          <div class="meta">Established 1998</div>
-          <p>We have been serving customers with computer peripherals and technology products for more than two decades, with a focus on dependable products and responsive service.</p>
+      <div class="card">
+        <div class="num">04</div>
+        <div class="brand-logo-box">
+          <img src="logos/tally.png" alt="Tally logo">
         </div>
-        <div class="pp-item">
-          <div class="agency">A wider group of technology services</div>
-          <div class="meta">Three sister concerns</div>
-          <p>Across our group companies, we provide IT services, software implementation, installation, technical support and Annual Maintenance Contracts.</p>
-        </div>
-        <div class="pp-item">
-          <div class="agency">Serving the pharmaceutical trade</div>
-          <div class="meta">1,000+ pharmaceutical businesses · 1,500+ group clients</div>
-          <p>Our group supports more than 1,000 pharmaceutical businesses using SwilERP, with a combined customer base of over 1,500 business clients.</p>
-        </div>
+        <p>Business accounting, inventory and GST compliance software for smooth financial management.</p>
       </div>
-    </div>
-  </section>
-
-  <section id="differentiators">
-    <div class="wrap">
-      <div class="sec-eyebrow">Why Choose Us</div>
-      <h2 class="serif">More than a product supplier</h2>
-      <div class="cards">
-        <div class="card">
-          <h3>Established experience</h3>
-          <p>Serving technology needs since 1998, with an understanding of the products businesses rely on every day.</p>
+      <div class="card">
+        <div class="num">05</div>
+        <div class="brand-logo-box">
+          <img src="logos/swilerp.png" alt="SwilERP logo">
         </div>
-        <div class="card">
-          <h3>Recognised technology brands</h3>
-          <p>Access to products from HP, Epson, CP Plus and other established names in the technology space.</p>
-        </div>
-        <div class="card">
-          <h3>Products and support together</h3>
-          <p>From sourcing and supply to installation, technical support and maintenance, we help simplify your technology requirements.</p>
-        </div>
-        <div class="card">
-          <h3>A broader solutions network</h3>
-          <p>Our group companies bring complementary IT services and business software expertise to customers across multiple industries.</p>
-        </div>
+        <p>Enterprise software solutions tailored for billing, stock and distribution, widely used in the pharmaceutical trade.</p>
       </div>
-    </div>
-  </section>
-
-  <div class="contact" id="contact">
-    <div class="wrap">
-      <div>
-        <h2 class="serif">Let's find the right solution for your business.</h2>
-        <p>Looking for a product, planning an installation or need ongoing IT support? Get in touch with our team and tell us what your business needs.</p>
-        <div class="cta-row" style="margin-top: 22px;">
-          <a class="btn primary" href="#contact">sourcejammu@gmail.com</a>
+      <div class="card">
+        <div class="num">06</div>
+        <div class="brand-logo-box">
+          <img src="logos/asus.png" alt="Asus logo">
         </div>
+        <p>Laptops, desktops, motherboards and hardware solutions for everyday work and performance needs.</p>
       </div>
-      <div class="block">
-        <b>Company</b>
-        Source Peripherals<br>
-        Computer Peripherals &amp; IT Solutions · Established 1998
-        <b>Registered Office</b>
-        71/1, Near Geeta Bhawan, Parade Road, Jammu, 180001
-        <b>Regional Sales Office</b>
-        33/A, Extension, Gandhi Nagar, Jammu, 180004
+      <div class="card">
+        <div class="num">07</div>
+        <div class="brand-logo-box">
+          <img src="logos/quick-heal.png" alt="Quick Heal logo">
+        </div>
+        <p>Antivirus and endpoint security software to protect business systems and data from threats.</p>
       </div>
     </div>
   </div>
+</section>
 
-  <footer>
-    <div class="wrap">
-      <div class="demo-note">Source Peripherals · Computer Peripherals &amp; Business Technology Solutions · Established 1998</div>
-      <div>© 2026 Source Peripherals. All rights reserved. Brand names are the property of their respective owners.</div>
+<section id="services">
+  <div class="wrap">
+    <div class="sec-eyebrow">Services &amp; Support</div>
+    <h2 class="serif">Support that continues after delivery</h2>
+    <p class="sec-intro">The right product is only part of the solution. Our group companies also provide technology services to help businesses implement, operate and maintain their systems.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>Installation &amp; Implementation</h3>
+        <p>Professional installation and software implementation to help your technology fit smoothly into day-to-day operations.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Technical Support</h3>
+        <p>Practical assistance for setup, troubleshooting and ongoing technology requirements.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Annual Maintenance Contracts</h3>
+        <p>Ongoing maintenance and support arrangements to help keep business systems dependable and productive.</p>
+      </div>
+      <div class="card">
+        <div class="num">04</div>
+        <h3>Business Software Solutions</h3>
+        <p>Through our group companies, we support software solutions including SwilERP, serving businesses in the pharmaceutical trade.</p>
+      </div>
     </div>
-  </footer>
-  <script>
-    const root = document.documentElement;
-    const toggleBtn = document.getElementById("themeToggle");
+  </div>
+</section>
 
-    // Load saved preference if the user toggled it earlier (defaults to light)
-    const savedTheme = localStorage.getItem("sp-theme") || "light";
-    root.setAttribute("data-theme", savedTheme);
-    toggleBtn.textContent = savedTheme === "dark" ? "Light Mode" : "Dark Mode";
+<section class="alt" id="about">
+  <div class="wrap">
+    <div class="sec-eyebrow">About Source Peripherals</div>
+    <h2 class="serif">A trusted technology partner since 1998</h2>
+    <p class="sec-intro">Source Peripherals brings together a long-standing presence in IT products with the practical support businesses need to make technology work for them.</p>
+    <div class="pp">
+      <div class="pp-item">
+        <div class="agency">Experience built over time</div>
+        <div class="meta">Established 1998</div>
+        <p>Since 1998, we have been serving customers with computer peripherals and technology products, focusing on dependable products and responsive service.</p>
+      </div>
+      <div class="pp-item">
+        <div class="agency">A wider group of technology services</div>
+        <div class="meta">Three sister concerns</div>
+        <p>Across our group companies, we provide IT services, software implementation, installation, technical support and Annual Maintenance Contracts.</p>
+      </div>
+      <div class="pp-item">
+        <div class="agency">Serving the pharmaceutical trade</div>
+        <div class="meta">1,000+ pharmaceutical businesses · 1,500+ group clients</div>
+        <p>Our group supports more than 1,000 pharmaceutical businesses using SwilERP, with a combined customer base of over 1,500 business clients.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    toggleBtn.addEventListener("click", () => {
-      const current = root.getAttribute("data-theme");
-      const next = current === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      localStorage.setItem("sp-theme", next);
-      toggleBtn.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
-    });
-  </script>
-  </body>
-  </body>
-  </html>
+<section id="differentiators">
+  <div class="wrap">
+    <div class="sec-eyebrow">Why Choose Us</div>
+    <h2 class="serif">More than a product supplier</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Established experience</h3>
+        <p>Serving technology needs since 1998, with an understanding of the products businesses rely on every day.</p>
+      </div>
+      <div class="card">
+        <h3>Recognised technology brands</h3>
+        <p>Access to products from HP, Epson, CP Plus and other established names in the technology space.</p>
+      </div>
+      <div class="card">
+        <h3>Products and support together</h3>
+        <p>From sourcing and supply to installation, technical support and maintenance, we help simplify your technology requirements.</p>
+      </div>
+      <div class="card">
+        <h3>A broader solutions network</h3>
+        <p>Our group companies bring complementary IT services and business software expertise to customers across multiple industries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2 class="serif">Let's find the right solution for your business.</h2>
+      <p>Looking for a product, planning an installation or need ongoing IT support? Get in touch with our team and tell us what your business needs.</p>
+      <div class="cta-row" style="margin-top: 22px;">
+        <a class="btn primary" href="mailto:sourcejammu@gmail.com?subject=Business%20Enquiry%20-%20Source%20Peripherals">sourcejammu@gmail.com</a>
+      </div>
+    </div>
+    <div class="block">
+      <b>Company</b>
+      Source Peripherals<br>
+      Computer Peripherals &amp; IT Solutions · Established 1998
+      <b>Registered Office</b>
+      <a href="https://www.google.com/maps/place/Source+Peripherals/@32.752477,74.8506349,14z/data=!4m10!1m2!2m1!1s71%2F1,+Near+Geeta+Bhawan,+Parade+Road,+Jammu,+180001!3m6!1s0x391dd2c0247bf981:0x4a2615b2e1006727!8m2!3d32.7355403!4d74.8656223!15sCjM3MS8xLCBOZWFyIEdlZXRhIEJoYXdhbiwgUGFyYWRlIFJvYWQsIEphbW11LCAxODAwMDGSAR5jb21wdXRlcl9oYXJkd2FyZV9tYW51ZmFjdHVyZXLgAQA!16s%2Fg%2F11cn5p9cd0?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">71/1, Near Geeta Bhawan, Parade Road, Jammu, 180001</a><br>
+      <a href="tel:+918491008275">+91 84910 08275</a>
+      <b>Regional Sales Office</b>
+      <a href="https://www.google.com/maps/search/?api=1&query=33%2FA%2C+Extension%2C+Gandhi+Nagar%2C+Jammu%2C+180004" target="_blank" rel="noopener">33/A, Extension, Gandhi Nagar, Jammu, 180004</a><br>
+      <a href="tel:+916006022699">+91 60060 22699</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="demo-note">Source Peripherals · Computer Peripherals &amp; Business Technology Solutions · Established 1998</div>
+    <div>© 2026 Source Peripherals. All rights reserved. Brand names are the property of their respective owners.</div>
+  </div>
+</footer>
+</body>
+</html>
