@@ -235,21 +235,45 @@
 
   /* Contact / footer */
   .contact { background: var(--navy); color: var(--hero-ink); }
-  .contact .wrap { padding-top: 56px; padding-bottom: 56px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; }
-  @media (max-width: 720px) { .contact .wrap { grid-template-columns: 1fr; } }
+  .contact .wrap {
+    padding-top: 56px;
+    padding-bottom: 56px;
+    display: grid;
+    grid-template-columns: 4fr 3fr 3fr;
+    gap: 28px;
+    align-items: start;
+  }
   .contact h2 { font-size: 26px; font-weight: 500; }
   .contact p { color: color-mix(in srgb, var(--hero-ink) 80%, transparent); max-width: 48ch; }
-  .contact .block a {
-    text-decoration: none;
-  }
+  .contact .block { min-width: 0; font-size: 15px; line-height: 1.9; }
+  .contact .block a { text-decoration: none; }
   .contact .block a:hover,
   .contact .block a:focus-visible {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .contact .block { font-size: 15px; line-height: 1.9; }
-  .contact .block b { color: var(--brass-soft); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; display: block; margin-top: 14px; }
-  .contact .block b:first-child { margin-top: 0; }
+  .contact .block b {
+    color: var(--brass-soft);
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    display: block;
+    margin: 0 0 10px;
+  }
+  .contact .office-map {
+    display: block;
+    width: 100%;
+    height: 190px;
+    border: 0;
+    margin: 0 0 12px;
+  }
+  .contact .address { display: block; line-height: 1.5; }
+  .contact .address-line { display: block; }
+  .contact .office-phone { display: block; margin-top: 2px; line-height: 1.5; }
+  @media (max-width: 720px) {
+    .contact .wrap { grid-template-columns: 1fr; gap: 32px; }
+    .contact .office-map { height: 210px; }
+  }
 
   footer { background: var(--navy-deep); color: color-mix(in srgb, var(--hero-ink) 60%, transparent); font-size: 12.5px; }
   footer .wrap { padding-top: 20px; padding-bottom: 26px; display: grid; gap: 6px; }
@@ -462,23 +486,26 @@
 
 <div class="contact" id="contact">
   <div class="wrap">
-    <div>
+    <div class="contact-intro">
       <h2 class="serif">Let's find the right solution for your business.</h2>
       <p>Looking for a product, planning an installation or need ongoing IT support? Get in touch with our team and tell us what your business needs.</p>
       <div class="cta-row" style="margin-top: 22px;">
         <a class="btn primary" href="mailto:sourcejammu@gmail.com?subject=Business%20Enquiry%20-%20Source%20Peripherals">sourcejammu@gmail.com</a>
       </div>
     </div>
-    <div class="block">
-      <b>Company</b>
-      Source Peripherals<br>
-      Computer Peripherals &amp; IT Solutions · Established 1998
+
+    <div class="block office">
       <b>Registered Office</b>
-      <a href="https://www.google.com/maps/place/Source+Peripherals/@32.752477,74.8506349,14z/data=!4m10!1m2!2m1!1s71%2F1,+Near+Geeta+Bhawan,+Parade+Road,+Jammu,+180001!3m6!1s0x391dd2c0247bf981:0x4a2615b2e1006727!8m2!3d32.7355403!4d74.8656223!15sCjM3MS8xLCBOZWFyIEdlZXRhIEJoYXdhbiwgUGFyYWRlIFJvYWQsIEphbW11LCAxODAwMDGSAR5jb21wdXRlcl9oYXJkd2FyZV9tYW51ZmFjdHVyZXLgAQA!16s%2Fg%2F11cn5p9cd0?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">71/1, Near Geeta Bhawan, Parade Road, Jammu, 180001</a><br>
-      <a href="tel:+918491008275">+91 84910 08275</a>
+      <iframe class="office-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28542.503826183383!2d74.85293233080885!3d32.709224794942685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391dd2c0247bf981%3A0x4a2615b2e1006727!2sSource%20Peripherals!5e0!3m2!1sen!2sin!4v1795959194143!5m2!1sen!2sin" title="Google Maps preview - Source Peripherals, Parade Road, Jammu" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <a class="address" href="https://www.google.com/maps/place/Source+Peripherals/@32.752477,74.8506349,14z/data=!4m10!1m2!2m1!1s71%2F1,+Near+Geeta+Bhawan,+Parade+Road,+Jammu,+180001!3m6!1s0x391dd2c0247bf981:0x4a2615b2e1006727!8m2!3d32.7355403!4d74.8656223!15sCjM3MS8xLCBOZWFyIEdlZXRhIEJoYXdhbiwgUGFyYWRlIFJvYWQsIEphbW11LCAxODAwMDGSAR5jb21wdXRlcl9oYXJkd2FyZV9tYW51ZmFjdHVyZXLgAQA!16s%2Fg%2F11cn5p9cd0?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener"><span class="address-line">71/1, Near Geeta Bhawan, Parade Road,</span> <span class="address-line">Jammu, 180001</span></a>
+      <a class="office-phone" href="tel:+918491008275">+91 84910 08275</a>
+    </div>
+
+    <div class="block office">
       <b>Regional Sales Office</b>
-      <a href="https://www.google.com/maps/search/?api=1&query=33%2FA%2C+Extension%2C+Gandhi+Nagar%2C+Jammu%2C+180004" target="_blank" rel="noopener">33/A, Extension, Gandhi Nagar, Jammu, 180004</a><br>
-      <a href="tel:+916006022699">+91 60060 22699</a>
+      <iframe class="office-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28542.503826183383!2d74.85293233080885!3d32.709224794942685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391e8586c12e42e7%3A0xe06a3156946f819d!2sSource%20Peripherals!5e0!3m2!1sen!2sin!4v1795959304125!5m2!1sen!2sin" title="Google Maps preview - Source Peripherals, Gandhi Nagar, Jammu" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <a class="address" href="https://www.google.com/maps/place/Source+Peripherals/@32.7160742,74.8429981,14z/data=!4m10!1m2!2m1!1sSource+Peripherals+Gandhi+Nagar+Jammu!3m6!1s0x391e8586c12e42e7:0xe06a3156946f819d!8m2!3d32.6966114!4d74.8615732!15sCiVTb3VyY2UgUGVyaXBoZXJhbHMgR2FuZGhpIE5hZ2FyIEphbW11kgEeY29tcHV0ZXJfaGFyZHdhcmVfbWFudWZhY3R1cmVy4AEA!16s%2Fg%2F11_1wbdfw1?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener"><span class="address-line">33-A, Extension, Gandhi Nagar,</span> <span class="address-line">Jammu, 180004</span></a>
+      <a class="office-phone" href="tel:+916006022699">+91 60060 22699</a>
     </div>
   </div>
 </div>
